@@ -30,7 +30,7 @@ st.markdown(f'<p style="font-size:0.78rem;color:{GREY}">{badge("Dataset 1")} &nb
 c1,c2,c3,c4 = st.columns(4)
 kpi(c1, yr70(lr_p,fut_lbl), "Linear Regression",   "Optimistic — ignores plateau", GL)
 kpi(c2, yr70(ar_p,fut_lbl), "ARIMA(1,1,0)",         "Captures momentum slowdown",   AMB)
-kpi(c3, yr70(ho_p,fut_lbl), "Holts Exp Smoothing",  "Most realistic — damped trend",RED)
+kpi(c3, yr70(ho_p,fut_lbl), "Holts Exp Smoothing",  "Damped trend model",RED)
 kpi(c4, yr70(ss_p,fut_lbl), "SSA (L=6)",            "Model-free trend extension",   BLUE)
 
 sec("Recycling Rate Forecast to 2040 — Four Models")
@@ -71,10 +71,10 @@ fig.update_layout(height=450,
     legend=dict(orientation="h", y=-0.18, font_size=11), **CHART_CFG)
 st.plotly_chart(fig, use_container_width=True)
 
-alert("<b>Central finding (D1):</b> ARIMA and Holts both account for the 2018 deceleration and agree: the 70% target is unreachable by 2040 at the current pace of +0.5pp/yr. Linear Regression ignores the plateau and is not reliable.", RED, "#FEF2F2")
-alert("<b>SSA note:</b> SSA projects a more optimistic path, reaching 70% around 2028-29 (68.3% in 2025-26). SSA captures the full 12-year smooth trend and does not isolate the post-2018 plateau. ARIMA and Holts are more reliable for planning.", BLUE, "#EFF6FF")
+alert("<b>Model comparison:</b> In these fitted projections, ARIMA and Holt's remain below 70% through 2040. Linear Regression continues the full-period trend and therefore gives a more optimistic result.", RED, "#FEF2F2")
+alert("<b>SSA note:</b> SSA also gives a more optimistic path and reaches 70% around 2028-29. With only 12 annual observations, none of these projections should be treated as a precise target date.", BLUE, "#EFF6FF")
 if merthyr_hh_2024:
-    alert(f"<b>Context from D3:</b> Merthyr has already reduced residual waste to {int(merthyr_hh_2024)} kg/person — below the Wales average. The challenge is converting this volume reduction into a higher recycling rate through food waste separation and contamination reduction.", BLUE, "#EFF6FF")
+    alert(f"<b>Context from D3:</b> Merthyr's residual waste is {int(merthyr_hh_2024)} kg/person, below the Wales average in the supplied data. Further composition data would be needed to identify which interventions could raise the recycling rate.", BLUE, "#EFF6FF")
 
 col_l, col_r = st.columns([3, 2])
 with col_l:

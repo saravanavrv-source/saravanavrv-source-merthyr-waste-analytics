@@ -55,7 +55,7 @@ No internet connection needed at runtime — fonts are system-native, all data i
 
 ## What's in the Dashboard
 
-Six pages, split into separate files under `app/pages/` so each one stays readable:
+An overview plus six analysis pages:
 
 - **Overview** — KPI cards, 12-year trend with forecast overlay
 - **Trend Analysis** — full time series, YoY change bars, growth-vs-plateau phase comparison
@@ -115,9 +115,11 @@ Three StatsWales datasets under the Open Government Licence, covering all 22 Wel
 
 ## Key Findings
 
-The short version: Merthyr improved from 49.1% to 64.3% recycling over 12 years, but progress flatlined after 2018. ARIMA and Holt's models both say 70% is out of reach by 2040 at the current pace. The gap is 5.7 percentage points and the most likely fix is mandatory food waste separation - every Welsh council above 70% already does it.
+Merthyr improved from 49.1% to 64.3% recycling over 12 years, while progress slowed after 2018. In this small annual dataset, the fitted ARIMA and Holt's models do not reach 70% by 2040. The current gap is 5.7 percentage points. Food-waste separation is explored as one possible policy response, but the datasets in this repository do not establish its causal effect.
 
-Merthyr's residual waste per person (110 kg) is the lowest in Wales, so the problem isn't that residents are producing too much rubbish - it's that the recyclable fraction of what's left isn't being captured.
+The supplied residual-waste dataset places Merthyr at about 110 kg per person in 2023-24, below the Wales average. Recycling rate and residual waste measure different things, so this result should not be read as a direct explanation of the recycling-rate plateau.
+
+The forecasts use only 12 annual observations. They are useful for comparing simple scenarios, not as precise predictions of the year in which a target will be reached.
 
 ## License
 

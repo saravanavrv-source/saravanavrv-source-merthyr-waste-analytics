@@ -63,7 +63,7 @@ with col_r:
     st.markdown("<br>", unsafe_allow_html=True)
     alert("<b>Strong baseline (D1):</b> Merthyr gained +15.1pp over 12 years.", GM, "#E8F5E9")
     alert("<b>Critical slowdown (D1):</b> Pace dropped from 2.1 to 0.5 pp/yr after 2018 — 74% reduction.", AMB, "#FFF8E7")
-    alert("<b>Target at risk (D1):</b> ARIMA and Holts agree 70% is unreachable by 2040 without policy action.", RED, "#FEF2F2")
+    alert("<b>Forecast result (D1):</b> The fitted ARIMA and Holt's projections remain below 70% through 2040.", RED, "#FEF2F2")
     if d['merthyr_hh_2024'] and d['wales_hh_2024']:
         alert(f"<b>Residual progress (D3):</b> Merthyr reduced residual waste to {int(d['merthyr_hh_2024'])} kg/person — below Wales average of {int(d['wales_hh_2024'])} kg.", BLUE, "#EFF6FF")
 
