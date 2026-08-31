@@ -35,6 +35,24 @@ _PROCESSED_PATH = os.path.join(
 )
 
 
+def load_merthyr_residual_waste(raw_dir=_RAW_DIR):
+    path = os.path.join(raw_dir, "household_waste_data.csv")
+    with open(path, encoding="utf-8", errors="replace") as f:
+        for line in f:
+            fields = [field.strip().strip('"').strip() for field in line.split(",")]
+            if TARGET_COUNCIL not in fields:
+                continue
+            values = []
+            for field in fields:
+                try:
+                    values.append(float(field))
+                except ValueError:
+                    pass
+            if len(values) >= len(YEAR_FILES):
+                return values[-len(YEAR_FILES):]
+    raise ValueError(f"Could not find residual waste data for {TARGET_COUNCIL}")
+
+
 def load_merthyr_recycling_rates(raw_dir=_RAW_DIR):
     """
     Pull Merthyr Tydfil's recycling rate out of each year's StatsWales export.

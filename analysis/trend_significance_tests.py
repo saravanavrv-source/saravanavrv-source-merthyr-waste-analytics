@@ -4,12 +4,6 @@
 # Produces two figures:
 #   figure_trend_tests.png     — time series with test stats overlaid + YoY bars
 #   figure_itm_diagnostic.png  — ITM scatter plots (sorted halves)
-#
-# The residual waste per person series is hardcoded here because it comes
-# from a differently-shaped CSV (household_waste_data.csv) that data_loader
-# doesn't handle yet. The values were verified against the raw file in
-# scripts/explore_raw_data.py. If someone adds a new year, update both
-# the recycling CSVs AND this array.
 
 import os
 import sys
@@ -21,17 +15,12 @@ import warnings
 warnings.filterwarnings('ignore')
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src"))
-from data_loader import load_merthyr_recycling_rates, YEAR_FILES
+from data_loader import load_merthyr_recycling_rates, load_merthyr_residual_waste, YEAR_FILES
 
 years_labels = list(YEAR_FILES.keys())
 recycling = np.array(load_merthyr_recycling_rates())
 
-# Hardcoded because household_waste_data.csv has a different layout
-# and we'd need a separate loader. See scripts/explore_raw_data.py.
-residual_pp = np.array([
-    181, 150, 155, 171, 174, 177,
-    180, 155, 134, 133, 120, 110
-])
+residual_pp = np.array(load_merthyr_residual_waste())
 
 N = len(recycling)
 

@@ -1,14 +1,6 @@
 # SSA diagnostic figures for the dissertation: eigenvalue scree, trend
 # reconstruction with residual panel, w-correlation heatmap, and the
 # forecast-to-2040 plot.
-#
-# This script duplicates the YEAR_FILES dict and its own CSV reader instead
-# of importing from src/data_loader because it also needs the years list
-# and the load_merthyr_rates function here does the same thing slightly
-# differently (it exits on error instead of raising). Not ideal, but the
-# alternative was making data_loader return a dict of year->rate pairs
-# which would break the analysis scripts that expect a plain array.
-# TODO: clean this up if there's ever a v2.
 
 import os
 import sys
@@ -19,57 +11,12 @@ from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.patches import Rectangle
 from scipy.linalg import svd
 
-BASE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "raw")
-
-YEAR_FILES = {
-    "2012-13": "recycling_2012-13.csv",
-    "2013-14": "recycling_2013-14.csv",
-    "2014-15": "recycling_2014-15.csv",
-    "2015-16": "recycling_2015-16.csv",
-    "2016-17": "recycling_2016-17.csv",
-    "2017-18": "recycling_2017-18.csv",
-    "2018-19": "recycling_2018-19.csv",
-    "2019-20": "recycling_2019-20.csv",
-    "2020-21": "recycling_2020-21.csv",
-    "2021-22": "recycling_2021-22.csv",
-    "2022-23": "recycling_2022-23.csv",
-    "2023-24": "recycling_2023-24.csv",
-}
-
-TARGET_COUNCIL = "Merthyr Tydfil"
-
-def load_merthyr_rates():
-    """Grab the recycling rate from each annual CSV.
-    Same matching logic as data_loader — look for the council name in quotes,
-    take the last numeric field. Dies hard if a file is missing because
-    there's no point generating half a figure."""
-    rates, years = [], []
-    for year, fname in YEAR_FILES.items():
-        path = os.path.join(BASE, fname)
-        if not os.path.exists(path):
-            print(f"  [ERROR] Missing file: {fname}")
-            print("          Expected it under data/raw/ - check the repo layout.")
-            sys.exit(1)
-        found = False
-        with open(path, encoding="utf-8") as fh:
-            for line in fh:
-                if f'"{TARGET_COUNCIL} "' in line or f'"{TARGET_COUNCIL}"' in line:
-                    parts = line.strip().split(",")
-                    try:
-                        rate = float(parts[-1].strip().strip('"'))
-                        rates.append(rate)
-                        years.append(year)
-                        found = True
-                        break
-                    except ValueError:
-                        pass
-        if not found:
-            print(f"  [ERROR] Could not find '{TARGET_COUNCIL}' in {fname}")
-            sys.exit(1)
-    return years, np.array(rates)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src"))
+from data_loader import TARGET_COUNCIL, YEAR_FILES, load_merthyr_recycling_rates
 
 print("Loading CSV data...")
-years_hist, Y = load_merthyr_rates()
+years_hist = list(YEAR_FILES.keys())
+Y = np.array(load_merthyr_recycling_rates())
 print(f"  Loaded {len(Y)} observations for {TARGET_COUNCIL}")
 for yr, val in zip(years_hist, Y):
     print(f"    {yr}: {val:.4f}%")

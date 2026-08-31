@@ -102,7 +102,7 @@ Three StatsWales datasets under the Open Government Licence, covering all 22 Wel
 │       ├── 5_Forecasting.py
 │       └── 6_Waste_by_Source.py
 ├── analysis/                 Scripts that generate dissertation figures
-├── src/data_loader.py        Single source of truth for the recycling series
+├── src/data_loader.py        Loads the recycling and residual-waste series
 ├── scripts/explore_raw_data.py   Dev helper for eyeballing raw CSVs
 ├── data/raw/                 Source CSVs from StatsWales
 ├── data/processed/           Derived series (generated, not hand-edited)
