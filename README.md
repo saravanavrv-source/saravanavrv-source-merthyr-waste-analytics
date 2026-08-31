@@ -63,6 +63,7 @@ An overview plus six analysis pages:
 - **Council Comparison** — pick any councils to benchmark side-by-side against Merthyr
 - **Benchmarking** — all 22 councils ranked, improvement since 2012, year slider
 - **Forecasting** — ARIMA, Holt's, SSA, and Linear Regression out to 2040, with a what-if tool
+- **Waste by Source** — Wales-wide waste sources and changes over time
 
 ## Analysis Scripts
 
